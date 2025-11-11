@@ -1,0 +1,58 @@
+#include <stdio.h>
+#include <stdlib.h> 
+struct Distance {
+    int feet;
+    float inches;
+};
+struct Distance add_distances(struct Distance *distances, int N) {
+    struct Distance *current = distances; 
+        struct Distance total = {0, 0.0};
+    float total_inches = 0.0;
+    for (int i = 0; i < N; i++) {
+        total.feet += current->feet;
+        total_inches += current->inches;
+        current++; 
+    }
+    int feet_from_inches = (int)(total_inches / 12);
+    total.feet += feet_from_inches;
+    total.inches = total_inches - (feet_from_inches * 12);
+  return total;
+}
+int main() {
+    int N;
+     printf("Enter the number of distances (N): ");
+    if (scanf("%d", &N) != 1 || N <= 0) {
+        printf("Invalid number of distances.\n");
+        return 1;
+    }
+    struct Distance *distances = (struct Distance *)malloc(N * sizeof(struct Distance));
+    
+    if (distances == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1;
+    }
+    printf("\nEnter %d distances (Feet and Inches):\n", N);
+    for (int i = 0; i < N; i++) {
+        printf("Distance %d: \n", i + 1);
+        printf("  Feet: ");
+        if (scanf("%d", &(distances + i)->feet) != 1) {
+            printf("Invalid input. Exiting.\n");
+            free(distances);
+            return 1;
+        }
+              printf("  Inches: ");
+        if (scanf("%f", &(distances + i)->inches) != 1) {
+            printf("Invalid input. Exiting.\n");
+            free(distances);
+            return 1;
+        }
+    }
+    struct Distance final_sum = add_distances(distances, N);
+    printf("\n");
+    printf("Total Sum of %d Distances:\n", N);
+    printf("  Feet: %d\n", final_sum.feet);
+    printf("  Inches: %.2f\n", final_sum.inches);
+    printf("\n");
+    free(distances);
+  return 0;
+}
